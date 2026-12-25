@@ -1,0 +1,5 @@
+name: probe as runner
+description: What a container action can write as uid 1001
+runs:
+  using: docker
+  image: Dockerfile

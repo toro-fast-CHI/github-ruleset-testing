@@ -1,0 +1,5 @@
+name: probe as nobody
+description: What a container action can write as uid 65532
+runs:
+  using: docker
+  image: Dockerfile

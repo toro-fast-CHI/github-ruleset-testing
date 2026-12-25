@@ -1,0 +1,5 @@
+name: probe as root
+description: What a container action can write as uid 0
+runs:
+  using: docker
+  image: Dockerfile
