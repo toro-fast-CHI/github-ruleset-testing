@@ -1,25 +1,23 @@
-name: container user probe
+name: gate action probe
 on:
   push:
     branches: [claude/project-thread-yvrx53]
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   probe:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-26.04, ubuntu-26.04-arm]
+        os: [ubuntu-26.04, ubuntu-26.04-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: id; umask
-      - uses: ./.github/probe/nobody
-        if: always()
-      - uses: ./.github/probe/runner
-        if: always()
-      - uses: ./.github/probe/root
-        if: always()
+      - uses: zendern/priskinator@d0ea98ed64cdf79dca7bee8d7e6c6f39adb7a580
+        with:
+          mode: ""
+      - uses: ./.github/probe/gate
