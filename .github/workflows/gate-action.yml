@@ -1,28 +1,17 @@
-name: gate action probe
+name: gate workflow probe
 on:
   push:
     branches: [claude/project-thread-yvrx53]
-permissions:
-  contents: read
-  pull-requests: read
+permissions: {}
 jobs:
-  probe:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-26.04, ubuntu-26.04-arm]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: zendern/priskinator@d85887e087eb76fd55f15edba6499d8aef2b20a0
-        with:
-          mode: print
-      - id: empty
-        continue-on-error: true
-        uses: zendern/priskinator@d85887e087eb76fd55f15edba6499d8aef2b20a0
-        with:
-          mode: ""
-      - run: test "${{ steps.empty.outcome }}" = failure
+  print:
+    permissions: &gate
+      id-token: write
+      contents: read
+      pull-requests: read
+    uses: zendern/priskinator/.github/workflows/gate.yml@d5c49201c76f14408bcd1d2302565e7998311cda
+    with:
+      mode: print
+  shadow:
+    permissions: *gate
+    uses: zendern/priskinator/.github/workflows/gate.yml@d5c49201c76f14408bcd1d2302565e7998311cda
