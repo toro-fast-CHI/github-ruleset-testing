@@ -17,7 +17,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: zendern/priskinator@d0ea98ed64cdf79dca7bee8d7e6c6f39adb7a580
+      - uses: zendern/priskinator@d85887e087eb76fd55f15edba6499d8aef2b20a0
+        with:
+          mode: print
+      - id: empty
+        continue-on-error: true
+        uses: zendern/priskinator@d85887e087eb76fd55f15edba6499d8aef2b20a0
         with:
           mode: ""
-      - uses: ./.github/probe/gate
+      - run: test "${{ steps.empty.outcome }}" = failure
